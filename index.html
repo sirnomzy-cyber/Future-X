@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FutureX Global Summit 2026 — Where Innovation Meets Opportunity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+/* ====================================================
+   CSS CUSTOM PROPERTIES — DESIGN TOKENS
+==================================================== */
+:root {
+  --black:       #03040a;
+  --deep:        #07091a;
+  --dark:        #0c0e22;
+  --panel:       #111328;
+  --border:      rgba(88, 130, 255, 0.15);
+  --border-glow: rgba(88, 200, 255, 0.35);
+
+  --cyan:        #00e5ff;
+  --blue:        #4f8aff;
+  --violet:      #9b5de5;
+  --pink:        #f72585;
+  --orange:      #ff6b35;
+  --white:       #f0f2ff;
+  --muted:       #7a82a8;
+
+  --grad-hero:   linear-gradient(135deg, #0d0221 0%, #0a0a2e 40%, #060b1f 100%);
+  --grad-accent: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet));
+  --grad-card:   linear-gradient(145deg, rgba(15,17,40,0.95), rgba(8,10,28,0.85));
+  --grad-cta:    linear-gradient(135deg, var(--violet) 0%, var(--blue) 50%, var(--cyan) 100%);
+
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 40px;
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ====================================================
+   RESET & BASE
+==================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ====================================================
+   SCROLLBAR
+==================================================== */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--deep); }
+::-webkit-scrollbar-thumb { background: var(--violet); border-radius: 99px; }
+
+/* ====================================================
+   GLOBAL UTILITIES
+==================================================== */
+.container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+.section-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--cyan);
+  padding: 6px 14px; border: 1px solid rgba(0,229,255,.2);
+  border-radius: 99px; background: rgba(0,229,255,.05);
+  margin-bottom: 20px;
+}
+.section-tag::before { content:''; display:block; width:6px; height:6px; border-radius:50%; background:var(--cyan); animation: blink 1.6s ease infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+}
+.section-sub {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 560px;
+  margin-top: 14px;
+  line-height: 1.7;
+}
+.highlight { background: var(--grad-accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+/* Reveal animation */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .2s; }
+.reveal-delay-3 { transition-delay: .3s; }
+.reveal-delay-4 { transition-delay: .4s; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 14px 30px; border-radius: var(--r-md);
+  font-family: var(--font-display); font-weight: 700; font-size: .9rem;
+  letter-spacing: .04em; transition: all .3s var(--ease-out);
+  position: relative; overflow: hidden; white-space: nowrap;
+}
+.btn::after { content:''; position:absolute; inset:0; background:rgba(255,255,255,.08); opacity:0; transition:opacity .25s; border-radius: inherit; }
+.btn:hover::after { opacity:1; }
+.btn-primary {
+  background: var(--grad-cta);
+  color: #fff;
+  box-shadow: 0 0 30px rgba(79,138,255,.35), 0 4px 20px rgba(0,0,0,.4);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(79,138,255,.5), 0 8px 30px rgba(0,0,0,.5); }
+.btn-outline {
+  border: 1px solid var(--border-glow);
+  color: var(--white);
+  background: rgba(255,255,255,.03);
+  backdrop-filter: blur(10px);
+}
+.btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); box-shadow: 0 0 20px rgba(0,229,255,.15); }
+
+/* Grid line background texture */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(88,130,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(88,130,255,.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Glow orbs (decorative) */
+.orb {
+  position: absolute; border-radius: 50%; pointer-events: none; filter: blur(80px); opacity: .45;
+}
+.orb-cyan  { background: var(--cyan); }
+.orb-violet{ background: var(--violet); }
+.orb-blue  { background: var(--blue); }
+.orb-pink  { background: var(--pink); }
+
+/* ====================================================
+   NAV
+==================================================== */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 18px 0;
+  transition: all .4s var(--ease-out);
+}
+#nav.scrolled {
+  background: rgba(7,9,26,.88);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-weight: 800; font-size: 1.15rem;
+  letter-spacing: -.02em;
+}
+.nav-logo .logo-mark {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--grad-cta);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .8rem; font-weight: 800; color: #fff;
+  box-shadow: 0 0 20px rgba(79,138,255,.4);
+}
+.nav-logo span { color: var(--cyan); }
+
+.nav-links {
+  display: flex; align-items: center; gap: 32px;
+}
+.nav-links a {
+  font-size: .875rem; font-weight: 500; color: var(--muted);
+  letter-spacing: .01em;
+  transition: color .2s;
+  position: relative;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-4px; left:0; right:100%;
+  height:1px; background:var(--cyan); transition:right .25s var(--ease-out);
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { right: 0; }
+
+.nav-cta { margin-left: auto; }
+
+/* Hamburger */
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+  width: 30px; padding: 4px 0;
+}
+.hamburger span {
+  display: block; height: 2px; border-radius: 2px;
+  background: var(--white); transition: all .3s;
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+.hamburger.open span:nth-child(2) { opacity:0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+.mobile-nav {
+  display: none; position: fixed; top: 68px; left: 0; right: 0;
+  background: rgba(7,9,26,.97); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 24px; z-index: 999;
+  flex-direction: column; gap: 20px;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a { font-size: 1rem; color: var(--muted); padding: 8px 0; border-bottom: 1px solid var(--border); }
+.mobile-nav a:last-child { border: none; }
+
+/* ====================================================
+   HERO
+==================================================== */
+#hero {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: center;
+  background: var(--grad-hero);
+  overflow: hidden;
+}
+
+/* Animated star field */
+.stars {
+  position: absolute; inset: 0; overflow: hidden;
+}
+.star {
+  position: absolute; width: 2px; height: 2px; border-radius: 50%;
+  background: white; animation: twinkle var(--dur, 3s) ease-in-out infinite;
+  animation-delay: var(--del, 0s);
+}
+@keyframes twinkle { 0%,100%{opacity:.1} 50%{opacity:.9} }
+
+/* Grid lines in hero */
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,229,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,.05) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 50%, black 30%, transparent 100%);
+}
+
+/* Scan line */
+.scan-line {
+  position: absolute; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0,229,255,.6), transparent);
+  animation: scan 6s linear infinite;
+  opacity: .4;
+}
+@keyframes scan { from{top:-5%} to{top:105%} }
+
+/* Glow orbs in hero */
+.hero-orb-1 { width:500px; height:500px; top:-150px; right:-100px; }
+.hero-orb-2 { width:400px; height:400px; bottom:-100px; left:-80px; }
+.hero-orb-3 { width:300px; height:300px; top:30%; left:55%; }
+
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 110px 0 60px;
+  max-width: 860px;
+  text-align: left;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-mono); font-size: .75rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--cyan);
+  margin-bottom: 28px;
+  animation: fadeUp .8s var(--ease-out) both;
+}
+.hero-eyebrow .dot { width:8px; height:8px; border-radius:50%; background:var(--cyan); animation:blink 1.2s infinite; }
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  animation: fadeUp .8s .15s var(--ease-out) both;
+}
+.hero-title .line2 {
+  display: block;
+  background: var(--grad-accent);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: 1.15rem; color: var(--muted); max-width: 540px;
+  margin: 14px 0 28px;
+  animation: fadeUp .8s .25s var(--ease-out) both;
+}
+.hero-meta {
+  display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
+  margin-bottom: 40px;
+  animation: fadeUp .8s .3s var(--ease-out) both;
+}
+.hero-meta-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: .9rem; color: rgba(240,242,255,.75);
+}
+.hero-meta-item i { color: var(--cyan); font-size: .95rem; }
+
+.hero-buttons {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  animation: fadeUp .8s .38s var(--ease-out) both;
+}
+
+/* Countdown */
+.countdown-wrap {
+  margin-top: 0;
+  animation: fadeUp .8s .45s var(--ease-out) both;
+}
+.countdown-label {
+  font-family: var(--font-mono); font-size: .7rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 14px;
+}
+.countdown {
+  display: flex; gap: 16px; flex-wrap: wrap;
+}
+.countdown-item {
+  text-align: center; min-width: 80px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 16px 20px;
+  backdrop-filter: blur(10px);
+  position: relative; overflow: hidden;
+}
+.countdown-item::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background: var(--grad-accent); opacity:.6;
+}
+.countdown-num {
+  font-family: var(--font-display); font-size: 2.2rem; font-weight: 800;
+  background: var(--grad-accent); -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; background-clip: text;
+  line-height: 1;
+}
+.countdown-unit {
+  font-family: var(--font-mono); font-size: .6rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--muted); margin-top: 6px;
+}
+
+/* Scroll cue */
+.scroll-cue {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: .65rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--muted);
+  z-index: 2;
+  animation: fadeIn 1.5s 1s both;
+}
+.scroll-arrow { animation: bounce 2s ease infinite; }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:none} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+/* ====================================================
+   ABOUT SECTION
+==================================================== */
+#about {
+  padding: 72px 0;
+  background: var(--deep);
+  position: relative; overflow: hidden;
+}
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.about-visual {
+  position: relative;
+}
+.about-img-wrap {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 4/3;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.about-img-wrap::after {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(135deg, rgba(0,229,255,.12) 0%, rgba(155,93,229,.12) 100%);
+}
+.about-img-wrap img { width:100%; height:100%; object-fit:cover; }
+.about-img-placeholder {
+  width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+  font-size:5rem; opacity:.15;
+}
+.about-badge {
+  position: absolute; bottom: -20px; right: -20px;
+  background: var(--panel); border: 1px solid var(--border-glow);
+  border-radius: var(--r-md); padding: 20px 24px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.4), 0 0 40px rgba(0,229,255,.1);
+}
+.about-badge-num {
+  font-family: var(--font-display); font-size: 2rem; font-weight: 800;
+  background: var(--grad-accent); -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent; background-clip:text; line-height:1;
+}
+.about-badge-label { font-size: .78rem; color: var(--muted); margin-top: 4px; }
+
+.stats-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+  margin-top: 28px; border-radius: var(--r-md); overflow: hidden;
+  border: 1px solid var(--border);
+}
+.stat-item {
+  background: var(--panel);
+  padding: 28px 24px;
+  transition: background .25s;
+}
+.stat-item:hover { background: rgba(255,255,255,.04); }
+.stat-num {
+  font-family: var(--font-display); font-size: 2.4rem; font-weight: 800;
+  background: var(--grad-accent); -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent; background-clip:text; line-height:1;
+}
+.stat-label { font-size: .8rem; color: var(--muted); margin-top: 6px; letter-spacing: .02em; }
+
+/* ====================================================
+   SPEAKERS
+==================================================== */
+#speakers {
+  padding: 72px 0;
+  background: var(--black);
+  position: relative; overflow: hidden;
+}
+.speakers-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 24px; margin-bottom: 40px; flex-wrap: wrap;
+}
+.speakers-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+}
+.speaker-card {
+  background: var(--grad-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 32px 24px;
+  transition: all .35s var(--ease-out);
+  position: relative; overflow: hidden;
+  cursor: default;
+}
+.speaker-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background: var(--grad-accent); transform:scaleX(0); transform-origin:left;
+  transition: transform .4s var(--ease-out);
+}
+.speaker-card:hover { transform:translateY(-8px); border-color: rgba(0,229,255,.3); box-shadow: 0 30px 60px rgba(0,0,0,.5), 0 0 40px rgba(0,229,255,.08); }
+.speaker-card:hover::before { transform:scaleX(1); }
+
+.speaker-avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--violet));
+  margin-bottom: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 1.6rem; font-weight: 800;
+  color: #fff; position: relative; overflow: hidden;
+  box-shadow: 0 0 0 3px rgba(255,255,255,.06);
+}
+.speaker-avatar img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+.speaker-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+.speaker-role { font-size: .8rem; color: var(--cyan); margin-bottom: 2px; }
+.speaker-company { font-size: .78rem; color: var(--muted); margin-bottom: 18px; }
+.speaker-socials { display: flex; gap: 12px; }
+.speaker-socials a {
+  width: 30px; height: 30px; border-radius: 8px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .75rem; color: var(--muted);
+  transition: all .2s;
+}
+.speaker-socials a:hover { border-color: var(--cyan); color: var(--cyan); background: rgba(0,229,255,.06); }
+
+/* ====================================================
+   SCHEDULE
+==================================================== */
+#schedule {
+  padding: 72px 0;
+  background: var(--deep);
+  position: relative;
+}
+.schedule-tabs {
+  display: flex; gap: 4px;
+  background: rgba(255,255,255,.04); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 5px;
+  margin-bottom: 28px;
+  width: fit-content;
+}
+.tab-btn {
+  padding: 10px 28px; border-radius: calc(var(--r-md) - 3px);
+  font-family: var(--font-display); font-weight: 700; font-size: .85rem;
+  color: var(--muted); transition: all .25s;
+  letter-spacing: .02em;
+}
+.tab-btn.active {
+  background: var(--grad-cta); color: #fff;
+  box-shadow: 0 4px 20px rgba(79,138,255,.3);
+}
+.tab-btn:hover:not(.active) { color: var(--white); }
+
+.schedule-panel { display: none; }
+.schedule-panel.active { display: block; }
+
+.schedule-item {
+  display: grid; grid-template-columns: 100px 1fr auto;
+  gap: 24px; align-items: start;
+  padding: 24px 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  margin-bottom: 12px;
+  background: rgba(255,255,255,.02);
+  transition: all .25s;
+  position: relative; overflow: hidden;
+}
+.schedule-item::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+  background: var(--grad-accent);
+}
+.schedule-item:hover { border-color: rgba(0,229,255,.25); background: rgba(255,255,255,.04); }
+.schedule-time {
+  font-family: var(--font-mono); font-size: .78rem; color: var(--cyan);
+  padding-top: 3px;
+}
+.schedule-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+.schedule-speaker { font-size: .82rem; color: var(--muted); }
+.schedule-badge {
+  display: inline-flex; padding: 4px 12px; border-radius: 99px;
+  font-family: var(--font-mono); font-size: .65rem; letter-spacing: .1em;
+  text-transform: uppercase; white-space: nowrap;
+}
+.badge-keynote { background: rgba(0,229,255,.1); color: var(--cyan); border: 1px solid rgba(0,229,255,.2); }
+.badge-workshop { background: rgba(155,93,229,.12); color: var(--violet); border: 1px solid rgba(155,93,229,.25); }
+.badge-panel { background: rgba(79,138,255,.1); color: var(--blue); border: 1px solid rgba(79,138,255,.25); }
+.badge-break { background: rgba(255,107,53,.08); color: var(--orange); border: 1px solid rgba(255,107,53,.2); }
+.badge-networking { background: rgba(247,37,133,.08); color: var(--pink); border: 1px solid rgba(247,37,133,.2); }
+
+/* ====================================================
+   TICKETS
+==================================================== */
+#tickets {
+  padding: 72px 0;
+  background: var(--black);
+  position: relative; overflow: hidden;
+}
+.tickets-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;
+  margin-top: 0;
+}
+.ticket-card {
+  background: var(--grad-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 44px 36px;
+  transition: all .35s var(--ease-out);
+  position: relative; overflow: hidden;
+}
+.ticket-card.featured {
+  border-color: rgba(79,138,255,.5);
+  background: linear-gradient(145deg, rgba(20,22,55,.98), rgba(12,14,35,.92));
+  box-shadow: 0 0 80px rgba(79,138,255,.18), 0 0 0 1px rgba(79,138,255,.3);
+  transform: translateY(-10px) scale(1.02);
+}
+.ticket-card:hover:not(.featured) { transform: translateY(-6px); border-color: rgba(0,229,255,.25); box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+.ticket-card.featured:hover { transform: translateY(-14px) scale(1.02); }
+
+.ticket-featured-badge {
+  position: absolute; top: 20px; right: 20px;
+  background: var(--grad-cta); color: #fff;
+  padding: 5px 14px; border-radius: 99px;
+  font-family: var(--font-mono); font-size: .65rem; letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.ticket-type {
+  font-family: var(--font-mono); font-size: .7rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 12px;
+}
+.ticket-name { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; margin-bottom: 24px; }
+.ticket-price {
+  font-family: var(--font-display); font-size: 3.2rem; font-weight: 800;
+  line-height: 1; margin-bottom: 8px;
+  background: var(--grad-accent); -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent; background-clip:text;
+}
+.ticket-price-sub { font-size: .8rem; color: var(--muted); margin-bottom: 32px; }
+.ticket-divider { height: 1px; background: var(--border); margin-bottom: 32px; }
+.ticket-features { display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px; }
+.ticket-feature {
+  display: flex; align-items: center; gap: 10px;
+  font-size: .875rem; color: rgba(240,242,255,.8);
+}
+.ticket-feature .check { width: 20px; height: 20px; border-radius: 50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size: .6rem; }
+.ticket-feature.has { }
+.ticket-feature.has .check { background: rgba(0,229,255,.15); color: var(--cyan); border: 1px solid rgba(0,229,255,.25); }
+.ticket-feature.no .check { background: rgba(255,255,255,.04); color: var(--muted); border: 1px solid var(--border); }
+.ticket-feature.no { opacity: .45; }
+.ticket-btn { width: 100%; text-align: center; justify-content: center; }
+
+/* ====================================================
+   WHY ATTEND
+==================================================== */
+#why {
+  padding: 72px 0;
+  background: var(--deep);
+  position: relative;
+}
+.why-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  margin-top: 0;
+}
+.why-card {
+  padding: 36px 30px;
+  background: rgba(255,255,255,.02);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  transition: all .3s var(--ease-out);
+  position: relative; overflow: hidden;
+}
+.why-card:hover { border-color: rgba(0,229,255,.25); background: rgba(0,229,255,.02); transform: translateY(-5px); }
+.why-icon {
+  width: 56px; height: 56px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; margin-bottom: 24px;
+  position: relative;
+}
+.why-icon::after { content:''; position:absolute; inset:0; border-radius:inherit; opacity:.08; }
+.icon-cyan  { background: rgba(0,229,255,.12); color: var(--cyan); }
+.icon-violet{ background: rgba(155,93,229,.12); color: var(--violet); }
+.icon-blue  { background: rgba(79,138,255,.12); color: var(--blue); }
+.icon-pink  { background: rgba(247,37,133,.12); color: var(--pink); }
+.icon-orange{ background: rgba(255,107,53,.12); color: var(--orange); }
+.icon-green { background: rgba(0,230,118,.12); color: #00e676; }
+.why-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+.why-desc { font-size: .875rem; color: var(--muted); line-height: 1.7; }
+
+/* ====================================================
+   SPONSORS
+==================================================== */
+#sponsors {
+  padding: 60px 0;
+  background: var(--black);
+  position: relative;
+}
+.sponsors-tiers { margin-top: 32px; }
+.sponsors-tier { margin-bottom: 28px; }
+.sponsors-tier-label {
+  font-family: var(--font-mono); font-size: .68rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.sponsors-tier-label::after { content:''; flex:1; height:1px; background: var(--border); }
+.sponsors-logos {
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; flex-wrap: wrap;
+}
+.sponsor-logo {
+  padding: 18px 32px;
+  background: rgba(255,255,255,.02);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font-family: var(--font-display); font-weight: 700;
+  font-size: .95rem; color: var(--muted);
+  transition: all .25s;
+  letter-spacing: .04em;
+}
+.sponsor-logo:hover { color: var(--white); border-color: rgba(0,229,255,.3); background: rgba(0,229,255,.04); }
+.sponsor-logo.gold { border-color: rgba(255,185,0,.2); background: rgba(255,185,0,.03); }
+.sponsor-logo.gold:hover { border-color: rgba(255,185,0,.4); color: #ffb900; }
+
+/* ====================================================
+   GALLERY
+==================================================== */
+#gallery {
+  padding: 72px 0;
+  background: var(--deep);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 200px 200px;
+  gap: 16px;
+  margin-top: 32px;
+}
+.gallery-item {
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  position: relative;
+  transition: transform .35s var(--ease-out);
+}
+.gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+.gallery-item:hover { transform: scale(.98); z-index:1; }
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-inner {
+  width:100%; height:100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; opacity: .12;
+  background: linear-gradient(135deg, rgba(0,229,255,.06), rgba(155,93,229,.06));
+}
+.gallery-item img {
+  width:100%; height:100%; object-fit:cover; display:block;
+  transition: transform .5s ease;
+}
+.gallery-item:hover img { transform: scale(1.06); }
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,.8) 100%);
+  display: flex; align-items: flex-end; padding: 20px;
+  opacity: 0; transition: opacity .3s;
+}
+.gallery-overlay-text { font-size: .82rem; color: var(--white); font-weight: 500; }
+
+/* ====================================================
+   TESTIMONIALS
+==================================================== */
+#testimonials {
+  padding: 72px 0;
+  background: var(--black);
+  overflow: hidden;
+}
+.testimonials-track-wrap { overflow: hidden; margin: 0 -24px; }
+.testimonials-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  margin-top: 32px;
+}
+.testimonial-card {
+  background: var(--grad-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 36px 32px;
+  position: relative; overflow: hidden;
+  transition: all .3s var(--ease-out);
+}
+.testimonial-card:hover { border-color: rgba(0,229,255,.2); transform: translateY(-4px); }
+.testimonial-quote {
+  font-size: 3rem; line-height: 1;
+  background: var(--grad-accent); -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent; background-clip:text;
+  margin-bottom: 16px; font-family: Georgia, serif;
+}
+.testimonial-text {
+  font-size: .9rem; line-height: 1.75; color: rgba(240,242,255,.78);
+  margin-bottom: 28px;
+}
+.testimonial-stars { color: #ffd234; font-size: .8rem; margin-bottom: 20px; letter-spacing: 2px; }
+.testimonial-author {
+  display: flex; align-items: center; gap: 12px;
+  border-top: 1px solid var(--border); padding-top: 20px;
+}
+.testimonial-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 1rem; font-weight: 700;
+  color: #fff; flex-shrink: 0;
+}
+.testimonial-name { font-family: var(--font-display); font-size: .9rem; font-weight: 700; }
+.testimonial-role { font-size: .75rem; color: var(--muted); }
+
+/* ====================================================
+   VIDEO SECTION
+==================================================== */
+#video {
+  padding: 72px 0;
+  background: var(--deep);
+  text-align: center;
+}
+.video-container {
+  margin-top: 32px; position: relative;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 40px 100px rgba(0,0,0,.6), 0 0 80px rgba(0,229,255,.08);
+}
+.video-placeholder {
+  aspect-ratio: 16/9;
+  background: linear-gradient(135deg, #0a0a2e, #0d0221);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 24px;
+  cursor: pointer; transition: all .3s;
+}
+.video-placeholder:hover .play-btn { transform: scale(1.1); box-shadow: 0 0 60px rgba(0,229,255,.5); }
+.play-btn {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--grad-cta);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; color: #fff;
+  box-shadow: 0 0 40px rgba(79,138,255,.4);
+  transition: all .3s var(--ease-spring);
+}
+.video-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: rgba(240,242,255,.6); }
+.video-overlay {
+  position: absolute; inset:0;
+  background: linear-gradient(135deg, rgba(0,229,255,.04), rgba(155,93,229,.04));
+  pointer-events: none;
+}
+
+/* ====================================================
+   FAQ
+==================================================== */
+#faq {
+  padding: 72px 0;
+  background: var(--black);
+}
+.faq-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  margin-top: 32px;
+}
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  transition: border-color .2s;
+}
+.faq-item.open { border-color: rgba(0,229,255,.3); }
+.faq-question {
+  width: 100%; text-align: left;
+  padding: 22px 24px;
+  background: rgba(255,255,255,.02);
+  font-family: var(--font-display); font-size: .95rem; font-weight: 700;
+  color: var(--white);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  transition: background .2s;
+}
+.faq-question:hover { background: rgba(255,255,255,.04); }
+.faq-icon {
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .75rem; color: var(--cyan); flex-shrink:0;
+  transition: transform .3s;
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-answer {
+  max-height: 0; overflow: hidden;
+  transition: max-height .4s var(--ease-out), padding .4s;
+  padding: 0 24px;
+  font-size: .875rem; color: var(--muted); line-height: 1.75;
+}
+.faq-item.open .faq-answer { max-height: 300px; padding: 0 24px 22px; }
+
+/* ====================================================
+   CONTACT
+==================================================== */
+#contact {
+  padding: 72px 0;
+  background: var(--deep);
+}
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: start;
+  margin-top: 0;
+}
+.contact-info-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  margin-bottom: 28px;
+}
+.contact-icon {
+  width: 44px; height: 44px; border-radius: var(--r-sm);
+  background: rgba(0,229,255,.08); border: 1px solid rgba(0,229,255,.15);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--cyan); font-size: .95rem; flex-shrink:0;
+}
+.contact-info-label { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.contact-info-val { font-size: .9rem; color: var(--white); }
+
+.contact-form { display: flex; flex-direction: column; gap: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-label { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.form-input, .form-textarea, .form-select {
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 13px 16px;
+  color: var(--white); font-family: var(--font-body); font-size: .9rem;
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+  border-color: rgba(0,229,255,.5);
+  box-shadow: 0 0 0 3px rgba(0,229,255,.08);
+}
+.form-textarea { resize: vertical; min-height: 120px; }
+.form-select option { background: var(--panel); }
+
+.map-embed {
+  margin-top: 40px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  height: 200px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .85rem; color: var(--muted);
+  gap: 10px;
+}
+.map-embed i { color: var(--cyan); }
+
+/* ====================================================
+   CTA SECTION
+==================================================== */
+#cta {
+  padding: 72px 0;
+  background: var(--black);
+  position: relative; overflow: hidden; text-align: center;
+}
+.cta-inner {
+  position: relative; z-index: 2;
+  max-width: 760px; margin: 0 auto;
+}
+.cta-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 800; line-height: 1.05; letter-spacing: -.03em;
+  margin-bottom: 24px;
+}
+.cta-sub {
+  font-size: 1.1rem; color: var(--muted); margin-bottom: 28px; max-width: 500px; margin-left: auto; margin-right: auto;
+}
+.cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.cta-orb-1 { width:600px; height:600px; top:-200px; left:50%; transform:translateX(-50%); background:var(--violet); filter:blur(120px); opacity:.18; }
+.cta-orb-2 { width:400px; height:400px; bottom:-100px; right:-100px; background:var(--blue); filter:blur(100px); opacity:.12; }
+
+/* ====================================================
+   FOOTER
+==================================================== */
+#footer {
+  background: var(--deep);
+  border-top: 1px solid var(--border);
+  padding: 56px 0 32px;
+}
+.footer-main {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 40px;
+}
+.footer-brand p { font-size: .875rem; color: var(--muted); line-height: 1.75; margin: 16px 0 24px; max-width: 300px; }
+.footer-social { display: flex; gap: 10px; }
+.footer-social a {
+  width: 36px; height: 36px; border-radius: 10px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .85rem; color: var(--muted);
+  transition: all .2s;
+}
+.footer-social a:hover { border-color: var(--cyan); color: var(--cyan); background: rgba(0,229,255,.05); }
+.footer-col h4 {
+  font-family: var(--font-display); font-weight: 700; font-size: .9rem;
+  margin-bottom: 20px; letter-spacing: .02em;
+}
+.footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a { font-size: .84rem; color: var(--muted); transition: color .2s; }
+.footer-col ul li a:hover { color: var(--white); }
+.footer-newsletter { margin-top: 8px; display: flex; gap: 8px; }
+.footer-newsletter input {
+  flex: 1; background: rgba(255,255,255,.04);
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  padding: 10px 14px; color: var(--white); font-size: .84rem;
+  outline: none; font-family: var(--font-body);
+  transition: border-color .2s;
+}
+.footer-newsletter input:focus { border-color: rgba(0,229,255,.4); }
+.footer-newsletter input::placeholder { color: var(--muted); }
+.footer-newsletter button {
+  padding: 10px 18px; border-radius: var(--r-sm);
+  background: var(--grad-cta); color: #fff;
+  font-family: var(--font-display); font-size: .82rem; font-weight: 700;
+  transition: opacity .2s;
+}
+.footer-newsletter button:hover { opacity: .88; }
+.footer-bottom {
+  border-top: 1px solid var(--border); padding-top: 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-bottom p { font-size: .78rem; color: var(--muted); }
+.footer-bottom-links { display: flex; gap: 24px; }
+.footer-bottom-links a { font-size: .78rem; color: var(--muted); transition: color .2s; }
+.footer-bottom-links a:hover { color: var(--white); }
+
+/* ====================================================
+   RESPONSIVE
+==================================================== */
+@media (max-width: 1100px) {
+  .speakers-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer-main { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .speakers-grid { grid-template-columns: repeat(2, 1fr); }
+  .tickets-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+  .ticket-card.featured { transform: none; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .faq-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-main { grid-template-columns: 1fr 1fr; }
+  .schedule-item { grid-template-columns: 80px 1fr; }
+  .schedule-item .schedule-badge { display: none; }
+}
+@media (max-width: 680px) {
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .speakers-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gallery-item:first-child { grid-column: span 2; }
+  .footer-main { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-buttons { flex-direction: column; align-items: flex-start; }
+  .countdown { gap: 10px; }
+  .countdown-item { min-width: 64px; padding: 12px 14px; }
+  .countdown-num { font-size: 1.7rem; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .schedule-item { grid-template-columns: 1fr; gap: 8px; }
+  .schedule-tabs { width: 100%; overflow-x: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ====================================================
+  NAVIGATION
+==================================================== -->
+<nav id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="logo-mark">FX</div>
+        FutureX <span>2026</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#speakers">Speakers</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#tickets">Tickets</a></li>
+        <li><a href="#sponsors">Sponsors</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#tickets" class="btn btn-primary nav-cta">Get Tickets</a>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+<!-- Mobile nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#speakers" onclick="toggleMenu()">Speakers</a>
+  <a href="#schedule" onclick="toggleMenu()">Schedule</a>
+  <a href="#tickets" onclick="toggleMenu()">Tickets</a>
+  <a href="#sponsors" onclick="toggleMenu()">Sponsors</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="#tickets" class="btn btn-primary" style="text-align:center;justify-content:center;" onclick="toggleMenu()">Get Tickets →</a>
+</div>
+
+<!-- ====================================================
+  HERO
+==================================================== -->
+<section id="hero">
+  <!-- Hero bg image -->
+  <div style="position:absolute;inset:0;z-index:0;overflow:hidden;">
+    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1800&auto=format&fit=crop&q=60"
+         alt="Conference crowd" loading="eager"
+         style="width:100%;height:100%;object-fit:cover;opacity:0.13;filter:saturate(0.4);" />
+  </div>
+  <!-- Stars -->
+  <div class="stars" id="stars"></div>
+  <!-- Grid -->
+  <div class="hero-grid"></div>
+  <!-- Scan line -->
+  <div class="scan-line"></div>
+  <!-- Orbs -->
+  <div class="orb orb-violet hero-orb-1"></div>
+  <div class="orb orb-cyan hero-orb-2"></div>
+  <div class="orb orb-blue hero-orb-3"></div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Lagos, Nigeria &nbsp;·&nbsp; October 14–16, 2026
+      </div>
+
+      <h1 class="hero-title">
+        The Future of<br/>
+        <span class="line2">Innovation Starts Here</span>
+      </h1>
+
+      <p class="hero-sub">
+        Join the most transformative tech and business conference in Africa. Three days of breakthroughs, bold ideas, and connections that change the game.
+      </p>
+
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <i class="fa-solid fa-calendar-days"></i>
+          Oct 14–16, 2026
+        </div>
+        <div class="hero-meta-item">
+          <i class="fa-solid fa-location-dot"></i>
+          Lagos, Nigeria
+        </div>
+        <div class="hero-meta-item">
+          <i class="fa-solid fa-users"></i>
+          5,000+ Attendees
+        </div>
+      </div>
+
+      <!-- Buttons + Countdown on same row -->
+      <div style="display:flex; align-items:center; justify-content:flex-start; gap:48px; flex-wrap:wrap;">
+
+        <!-- Left: buttons stacked -->
+        <div style="display:flex; flex-direction:column; gap:12px; flex-shrink:0;">
+          <a href="#tickets" class="btn btn-primary"><i class="fa-solid fa-ticket"></i> Get Your Tickets</a>
+          <a href="#about" class="btn btn-outline"><i class="fa-solid fa-play"></i> Watch Highlights</a>
+        </div>
+
+        <!-- Right: countdown -->
+        <div class="countdown-wrap" style="margin-top:0;">
+          <div class="countdown-label">Event Starts In</div>
+          <div class="countdown">
+            <div class="countdown-item">
+              <div class="countdown-num" id="cd-days">000</div>
+              <div class="countdown-unit">Days</div>
+            </div>
+            <div class="countdown-item">
+              <div class="countdown-num" id="cd-hours">00</div>
+              <div class="countdown-unit">Hours</div>
+            </div>
+            <div class="countdown-item">
+              <div class="countdown-num" id="cd-mins">00</div>
+              <div class="countdown-unit">Mins</div>
+            </div>
+            <div class="countdown-item">
+              <div class="countdown-num" id="cd-secs">00</div>
+              <div class="countdown-unit">Secs</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-arrow"><i class="fa-solid fa-chevron-down" style="font-size:.7rem;color:var(--muted)"></i></div>
+  </div>
+</section>
+
+<!-- ====================================================
+  ABOUT
+==================================================== -->
+<section id="about" class="grid-bg">
+  <div style="padding:72px 0; background: var(--deep);">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-img-wrap">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900&auto=format&fit=crop&q=80" alt="Conference event crowd" loading="lazy" />
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-num">5th</div>
+          <div class="about-badge-label">Annual Edition · 2026</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-tag reveal">About the Event</div>
+        <h2 class="section-title reveal reveal-delay-1">
+          Africa's Premier<br/>
+          <span class="highlight">Innovation Summit</span>
+        </h2>
+        <p class="section-sub reveal reveal-delay-2">
+          FutureX Global Summit is where the continent's boldest minds converge. We bring together entrepreneurs, investors, technologists, and visionaries to explore what's next — and build it together.
+        </p>
+        <p class="section-sub reveal reveal-delay-3" style="margin-top:14px;">
+          Our mission: to accelerate Africa's innovation economy by connecting the people, ideas, and capital that move the world forward.
+        </p>
+
+        <div class="stats-grid reveal reveal-delay-4" style="margin-top:48px">
+          <div class="stat-item">
+            <div class="stat-num" data-target="5000">0</div>
+            <div class="stat-label">Expected Attendees</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-target="60">0</div>
+            <div class="stat-label">Countries Represented</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-target="80">0</div>
+            <div class="stat-label">World-Class Speakers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-target="120">0</div>
+            <div class="stat-label">Sessions & Workshops</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ====================================================
+  SPEAKERS
+==================================================== -->
+<section id="speakers">
+  <div class="container">
+    <div class="speakers-header">
+      <div>
+        <div class="section-tag reveal">Featured Speakers</div>
+        <h2 class="section-title reveal reveal-delay-1">Minds That<br/><span class="highlight">Shape Tomorrow</span></h2>
+      </div>
+      <a href="#" class="btn btn-outline reveal reveal-delay-2">View All Speakers <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="speakers-grid">
+      <!-- Speaker 1 -->
+      <div class="speaker-card reveal">
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2)"><img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=200&auto=format&fit=crop&q=80" alt="Adaeze Okonkwo" loading="lazy" /></div>
+        <div class="speaker-name">Adaeze Okonkwo</div>
+        <div class="speaker-role">CEO & Co-Founder</div>
+        <div class="speaker-company">NexGen Ventures · Lagos</div>
+        <div class="speaker-socials">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <!-- Speaker 2 -->
+      <div class="speaker-card reveal reveal-delay-1">
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c)"><img src="https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?w=200&auto=format&fit=crop&q=80" alt="David Mensah" loading="lazy" /></div>
+        <div class="speaker-name">David Mensah</div>
+        <div class="speaker-role">Managing Partner</div>
+        <div class="speaker-company">AfrikaCapital · Accra</div>
+        <div class="speaker-socials">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <!-- Speaker 3 -->
+      <div class="speaker-card reveal reveal-delay-2">
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#4facfe,#00f2fe)"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop&q=80" alt="Sofia Ibrahim" loading="lazy" /></div>
+        <div class="speaker-name">Sofia Ibrahim</div>
+        <div class="speaker-role">VP of Engineering</div>
+        <div class="speaker-company">TechBridge Global · Dubai</div>
+        <div class="speaker-socials">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+      <!-- Speaker 4 -->
+      <div class="speaker-card reveal reveal-delay-3">
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#43e97b,#38f9d7)"><img src="https://images.unsplash.com/photo-1531384441138-2736e62e0919?w=200&auto=format&fit=crop&q=80" alt="Kwame Asante" loading="lazy" /></div>
+        <div class="speaker-name">Kwame Asante</div>
+        <div class="speaker-role">Founder</div>
+        <div class="speaker-company">DeepRoots AI · Nairobi</div>
+        <div class="speaker-socials">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <!-- Speaker 5 -->
+      <div class="speaker-card reveal reveal-delay-1">
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#fa709a,#fee140)"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80" alt="Priya Nair" loading="lazy" /></div>
+        <div class="speaker-name">Priya Nair</div>
+        <div class="speaker-role">Chief Innovation Officer</div>
+        <div class="speaker-company">FutureStack Inc · Singapore</div>
+        <div class="speaker-socials">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <!-- Speaker 6 -->
+      <div class="speaker-card reveal reveal-delay-2">
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb)"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200&auto=format&fit=crop&q=80" alt="Lena Osei" loading="lazy" /></div>
+        <div class="speaker-name">Lena Osei</div>
+        <div class="speaker-role">Angel Investor</div>
+        <div class="speaker-company">Catalyst Fund · London</div>
+        <div class="speaker-socials">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <!-- Speaker 7 -->
+      <div class="speaker-card reveal reveal-delay-3">
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#ffecd2,#fcb69f)"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80" alt="Rashid Al-Farsi" loading="lazy" /></div>
+        <div class="speaker-name">Rashid Al-Farsi</div>
+        <div class="speaker-role">Blockchain Lead</div>
+        <div class="speaker-company">ChainPulse · Abu Dhabi</div>
+        <div class="speaker-socials">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+      <!-- Speaker 8 -->
+      <div class="speaker-card reveal reveal-delay-4">
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#30cfd0,#667eea)"><img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=200&auto=format&fit=crop&q=80" alt="Zara Ndlovu" loading="lazy" /></div>
+        <div class="speaker-name">Zara Ndlovu</div>
+        <div class="speaker-role">Head of Product</div>
+        <div class="speaker-company">Influx Labs · Cape Town</div>
+        <div class="speaker-socials">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+  SCHEDULE
+==================================================== -->
+<section id="schedule">
+  <div class="container">
+    <div class="section-tag reveal">Event Schedule</div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:40px;">
+      <h2 class="section-title reveal reveal-delay-1">Three Days of<br/><span class="highlight">Breakthroughs</span></h2>
+      <div class="schedule-tabs reveal reveal-delay-2" id="scheduleTabs">
+        <button class="tab-btn active" onclick="switchTab(0)">Day 1</button>
+        <button class="tab-btn" onclick="switchTab(1)">Day 2</button>
+        <button class="tab-btn" onclick="switchTab(2)">Day 3</button>
+      </div>
+    </div>
+
+    <!-- Day 1 -->
+    <div class="schedule-panel active" id="day0">
+      <div class="schedule-item reveal"><div class="schedule-time">08:00</div><div><div class="schedule-title">Registration & Morning Networking</div><div class="schedule-speaker">FutureX Organizing Team</div></div><span class="schedule-badge badge-networking">Networking</span></div>
+      <div class="schedule-item reveal"><div class="schedule-time">09:30</div><div><div class="schedule-title">Opening Keynote: The Next Decade of African Tech</div><div class="schedule-speaker">Adaeze Okonkwo · NexGen Ventures</div></div><span class="schedule-badge badge-keynote">Keynote</span></div>
+      <div class="schedule-item reveal"><div class="schedule-time">10:45</div><div><div class="schedule-title">The Future of AI in Emerging Markets</div><div class="schedule-speaker">Kwame Asante · DeepRoots AI</div></div><span class="schedule-badge badge-keynote">Keynote</span></div>
+      <div class="schedule-item reveal"><div class="schedule-time">12:00</div><div><div class="schedule-title">Lunch Break & Exhibition Hall</div><div class="schedule-speaker">All Attendees</div></div><span class="schedule-badge badge-break">Break</span></div>
+      <div class="schedule-item reveal"><div class="schedule-time">13:30</div><div><div class="schedule-title">Panel: Building Unicorns from Africa</div><div class="schedule-speaker">David Mensah, Lena Osei, Priya Nair</div></div><span class="schedule-badge badge-panel">Panel</span></div>
+      <div class="schedule-item reveal"><div class="schedule-time">15:00</div><div><div class="schedule-title">Workshop: Zero to MVP in 90 Days</div><div class="schedule-speaker">Sofia Ibrahim · TechBridge Global</div></div><span class="schedule-badge badge-workshop">Workshop</span></div>
+      <div class="schedule-item reveal"><div class="schedule-time">17:00</div><div><div class="schedule-title">Investors & Founders Speed Networking</div><div class="schedule-speaker">Curated Matchmaking Session</div></div><span class="schedule-badge badge-networking">Networking</span></div>
+      <div class="schedule-item reveal"><div class="schedule-time">19:00</div><div><div class="schedule-title">Day 1 Closing Reception</div><div class="schedule-speaker">Rooftop — Eko Hotels</div></div><span class="schedule-badge badge-break">Social</span></div>
+    </div>
+    <!-- Day 2 -->
+    <div class="schedule-panel" id="day1">
+      <div class="schedule-item reveal"><div class="schedule-time">09:00</div><div><div class="schedule-title">Fireside Chat: Investing in the Creator Economy</div><div class="schedule-speaker">Lena Osei · Catalyst Fund</div></div><span class="schedule-badge badge-keynote">Keynote</span></div>
+      <div class="schedule-item reveal"><div class="schedule-time">10:30</div><div><div class="schedule-title">Deep Dive: Web3 & DeFi Reshaping Finance</div><div class="schedule-speaker">Rashid Al-Farsi · ChainPulse</div></div><span class="schedule-badge badge-keynote">Keynote</span></div>
+      <div class="schedule-item reveal"><div class="schedule-time">12:00</div><div><div class="schedule-title">Lunch & Startup Showcase</div><div class="schedule-speaker">50+ Startups Exhibiting</div></div><span class="schedule-badge badge-break">Break</span></div>
+      <div class="schedule-item reveal"><div class="schedule-time">13:30</div><div><div class="schedule-title">Workshop: Growth Hacking for SaaS</div><div class="schedule-speaker">Zara Ndlovu · Influx Labs</div></div><span class="schedule-badge badge-workshop">Workshop</span></div>
+      <div class="schedule-item reveal"><div class="schedule-time">15:00</div><div><div class="schedule-title">Panel: Product-Led Growth in Frontier Markets</div><div class="schedule-speaker">5 Industry Leaders</div></div><span class="schedule-badge badge-panel">Panel</span></div>
+      <div class="schedule-item reveal"><div class="schedule-time">16:30</div><div><div class="schedule-title">Pitch Competition: Africa's Next Big Startup</div><div class="schedule-speaker">Live Judging Panel</div></div><span class="schedule-badge badge-keynote">Pitch</span></div>
+      <div class="schedule-item reveal"><div class="schedule-time">19:30</div><div><div class="schedule-title">Gala Dinner & Awards Night</div><div class="schedule-speaker">FutureX Excellence Awards</div></div><span class="schedule-badge badge-break">Social</span></div>
+    </div>
+    <!-- Day 3 -->
+    <div class="schedule-panel" id="day2">
+      <div class="schedule-item reveal"><div class="schedule-time">09:00</div><div><div class="schedule-title">Morning Masterclass: Leadership in the AI Age</div><div class="schedule-speaker">Priya Nair · FutureStack Inc</div></div><span class="schedule-badge badge-workshop">Masterclass</span></div>
+      <div class="schedule-item reveal"><div class="schedule-time">10:30</div><div><div class="schedule-title">Tech for Good: Climate & Social Impact</div><div class="schedule-speaker">International Panel</div></div><span class="schedule-badge badge-panel">Panel</span></div>
+      <div class="schedule-item reveal"><div class="schedule-time">12:00</div><div><div class="schedule-title">Lunch & Mentor Sessions</div><div class="schedule-speaker">1-on-1 Mentoring Available</div></div><span class="schedule-badge badge-break">Break</span></div>
+      <div class="schedule-item reveal"><div class="schedule-time">13:30</div><div><div class="schedule-title">Workshop: Raising Your Series A</div><div class="schedule-speaker">David Mensah · AfrikaCapital</div></div><span class="schedule-badge badge-workshop">Workshop</span></div>
+      <div class="schedule-item reveal"><div class="schedule-time">15:00</div><div><div class="schedule-title">Closing Keynote: The Decade of Africa</div><div class="schedule-speaker">Adaeze Okonkwo</div></div><span class="schedule-badge badge-keynote">Keynote</span></div>
+      <div class="schedule-item reveal"><div class="schedule-time">16:30</div><div><div class="schedule-title">FutureX 2026 Closing Ceremony</div><div class="schedule-speaker">All Attendees</div></div><span class="schedule-badge badge-networking">Closing</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+  TICKETS
+==================================================== -->
+<section id="tickets">
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="section-tag reveal" style="margin:0 auto 20px;">Tickets & Pricing</div>
+      <h2 class="section-title reveal reveal-delay-1">Choose Your<br/><span class="highlight">Experience</span></h2>
+      <p class="section-sub reveal reveal-delay-2" style="margin:0 auto;text-align:center;">Every pass includes access to the main stages, exhibition hall, and networking events. Upgrade for more.</p>
+    </div>
+
+    <div class="tickets-grid">
+      <!-- Standard -->
+      <div class="ticket-card reveal">
+        <div class="ticket-type">Entry Level</div>
+        <div class="ticket-name">Standard Pass</div>
+        <div class="ticket-price">$299</div>
+        <div class="ticket-price-sub">per person · includes all 3 days</div>
+        <div class="ticket-divider"></div>
+        <ul class="ticket-features">
+          <li class="ticket-feature has"><span class="check"><i class="fa fa-check"></i></span>Access to all main stages</li>
+          <li class="ticket-feature has"><span class="check"><i class="fa fa-check"></i></span>Exhibition hall access</li>
+          <li class="ticket-feature has"><span class="check"><i class="fa fa-check"></i></span>Networking sessions</li>
+          <li class="ticket-feature has"><span class="check"><i class="fa fa-check"></i></span>Digital event kit</li>
+          <li class="ticket-feature no"><span class="check"><i class="fa fa-times"></i></span>Workshop access</li>
+          <li class="ticket-feature no"><span class="check"><i class="fa fa-times"></i></span>VIP lounge access</li>
+          <li class="ticket-feature no"><span class="check"><i class="fa fa-times"></i></span>Gala dinner ticket</li>
+        </ul>
+        <a href="#" class="btn btn-outline ticket-btn">Get Standard Pass</a>
+      </div>
+
+      <!-- VIP — FEATURED -->
+      <div class="ticket-card featured reveal reveal-delay-1">
+        <span class="ticket-featured-badge">Most Popular</span>
+        <div class="ticket-type">Best Value</div>
+        <div class="ticket-name">VIP Pass</div>
+        <div class="ticket-price">$599</div>
+        <div class="ticket-price-sub">per person · includes all 3 days</div>
+        <div class="ticket-divider"></div>
+        <ul class="ticket-features">
+          <li class="ticket-feature has"><span class="check"><i class="fa fa-check"></i></span>Access to all main stages</li>
+          <li class="ticket-feature has"><span class="check"><i class="fa fa-check"></i></span>Exhibition hall access</li>
+          <li class="ticket-feature has"><span class="check"><i class="fa fa-check"></i></span>Priority seating</li>
+          <li class="ticket-feature has"><span class="check"><i class="fa fa-check"></i></span>All workshops included</li>
+          <li class="ticket-feature has"><span class="check"><i class="fa fa-check"></i></span>VIP lounge access</li>
+          <li class="ticket-feature has"><span class="check"><i class="fa fa-check"></i></span>Gala dinner ticket</li>
+          <li class="ticket-feature no"><span class="check"><i class="fa fa-times"></i></span>1-on-1 Speaker access</li>
+        </ul>
+        <a href="#" class="btn btn-primary ticket-btn">Get VIP Pass</a>
+      </div>
+
+      <!-- Executive -->
+      <div class="ticket-card reveal reveal-delay-2">
+        <div class="ticket-type">Premium</div>
+        <div class="ticket-name">Executive Pass</div>
+        <div class="ticket-price">$1,299</div>
+        <div class="ticket-price-sub">per person · all access</div>
+        <div class="ticket-divider"></div>
+        <ul class="ticket-features">
+          <li class="ticket-feature has"><span class="check"><i class="fa fa-check"></i></span>Everything in VIP</li>
+          <li class="ticket-feature has"><span class="check"><i class="fa fa-check"></i></span>1-on-1 Speaker access</li>
+          <li class="ticket-feature has"><span class="check"><i class="fa fa-check"></i></span>Executive roundtables</li>
+          <li class="ticket-feature has"><span class="check"><i class="fa fa-check"></i></span>Dedicated concierge</li>
+          <li class="ticket-feature has"><span class="check"><i class="fa fa-check"></i></span>Investor matchmaking</li>
+          <li class="ticket-feature has"><span class="check"><i class="fa fa-check"></i></span>Private networking dinner</li>
+          <li class="ticket-feature has"><span class="check"><i class="fa fa-check"></i></span>FutureX membership</li>
+        </ul>
+        <a href="#" class="btn btn-outline ticket-btn">Get Executive Pass</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+  WHY ATTEND
+==================================================== -->
+<section id="why">
+  <div class="container">
+    <div class="section-tag reveal">Why Attend</div>
+    <h2 class="section-title reveal reveal-delay-1" style="max-width:540px;">Six Reasons to Be<br/><span class="highlight">At FutureX 2026</span></h2>
+
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon icon-cyan"><i class="fa-solid fa-network-wired"></i></div>
+        <h3 class="why-title">World-Class Networking</h3>
+        <p class="why-desc">Connect with 5,000+ founders, investors, and executives from 60+ countries in curated matchmaking sessions designed for deal-making.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon icon-violet"><i class="fa-solid fa-brain"></i></div>
+        <h3 class="why-title">Expert Insights</h3>
+        <p class="why-desc">80 world-class speakers sharing unfiltered knowledge on AI, climate tech, fintech, and the future of business across 120 sessions.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon icon-blue"><i class="fa-solid fa-rocket"></i></div>
+        <h3 class="why-title">Startup Showcase</h3>
+        <p class="why-desc">50+ African startups exhibit next to global giants. Present your pitch live before a panel of top-tier investors with live funding on the line.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon icon-pink"><i class="fa-solid fa-briefcase"></i></div>
+        <h3 class="why-title">Career Opportunities</h3>
+        <p class="why-desc">From entry-level to C-suite: discover roles at Africa's fastest-growing tech companies and multinationals expanding onto the continent.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon icon-orange"><i class="fa-solid fa-chalkboard-user"></i></div>
+        <h3 class="why-title">Hands-On Workshops</h3>
+        <p class="why-desc">Intensive half-day workshops covering everything from zero-to-MVP sprints, growth hacking, blockchain dev, and fundraising strategy.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon icon-green"><i class="fa-solid fa-handshake"></i></div>
+        <h3 class="why-title">Mentorship Access</h3>
+        <p class="why-desc">Book 1-on-1 sessions with seasoned mentors who've built, scaled, and exited. Get direct feedback on your product, pitch, or business model.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+  SPONSORS
+==================================================== -->
+<section id="sponsors">
+  <div class="container">
+    <div style="text-align:center; margin-bottom: 32px;">
+      <div class="section-tag reveal" style="margin:0 auto 16px;">Sponsors & Partners</div>
+      <h2 class="section-title reveal reveal-delay-1">Powered by<br/><span class="highlight">Global Leaders</span></h2>
+      <p class="section-sub reveal reveal-delay-2" style="margin:0 auto;text-align:center;">FutureX is made possible by visionary organisations investing in Africa's innovation ecosystem.</p>
+    </div>
+
+    <div class="sponsors-tiers">
+      <div class="sponsors-tier">
+        <div class="sponsors-tier-label">Platinum Sponsors</div>
+        <div class="sponsors-logos">
+          <div class="sponsor-logo gold">ZENITH TECH</div>
+          <div class="sponsor-logo gold">NOVA CAPITAL</div>
+          <div class="sponsor-logo gold">AXION GROUP</div>
+        </div>
+      </div>
+      <div class="sponsors-tier">
+        <div class="sponsors-tier-label">Gold Sponsors</div>
+        <div class="sponsors-logos">
+          <div class="sponsor-logo">DATABRIDGE</div>
+          <div class="sponsor-logo">SUMMIT AI</div>
+          <div class="sponsor-logo">VANTAGE FUND</div>
+          <div class="sponsor-logo">KRYPTON LABS</div>
+        </div>
+      </div>
+      <div class="sponsors-tier">
+        <div class="sponsors-tier-label">Silver Sponsors & Partners</div>
+        <div class="sponsors-logos">
+          <div class="sponsor-logo">FINTERIA</div>
+          <div class="sponsor-logo">BUILDWAVES</div>
+          <div class="sponsor-logo">ORBIS VC</div>
+          <div class="sponsor-logo">CHAINRISE</div>
+          <div class="sponsor-logo">TECHSTARS</div>
+          <div class="sponsor-logo">LAUNCHPAD</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:48px;">
+      <a href="#contact" class="btn btn-outline reveal"><i class="fa-solid fa-handshake"></i> Become a Sponsor</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+  GALLERY
+==================================================== -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-tag reveal">Gallery</div>
+    <h2 class="section-title reveal reveal-delay-1">Moments From<br/><span class="highlight">FutureX 2025</span></h2>
+
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=900&auto=format&fit=crop&q=80" alt="Opening Keynote" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Opening Keynote · Main Stage</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-1" style="background:linear-gradient(135deg,rgba(155,93,229,.12),rgba(0,229,255,.06))">
+        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=600&auto=format&fit=crop&q=80" alt="Networking Session" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Networking Session</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-2" style="background:linear-gradient(135deg,rgba(247,37,133,.1),rgba(79,138,255,.06))">
+        <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=600&auto=format&fit=crop&q=80" alt="Startup Exhibition" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Startup Exhibition Hall</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-1" style="background:linear-gradient(135deg,rgba(79,138,255,.1),rgba(0,229,255,.06))">
+        <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=600&auto=format&fit=crop&q=80" alt="Awards Night" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Awards & Pitch Competition</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-2" style="background:linear-gradient(135deg,rgba(0,230,118,.08),rgba(0,229,255,.06))">
+        <img src="https://images.unsplash.com/photo-1558403194-611308249627?w=600&auto=format&fit=crop&q=80" alt="Workshop" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Workshops & Masterclasses</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+  TESTIMONIALS
+==================================================== -->
+<section id="testimonials">
+  <div class="container">
+    <div style="text-align:center; margin-bottom: 32px;">
+      <div class="section-tag reveal" style="margin:0 auto 16px;">Testimonials</div>
+      <h2 class="section-title reveal reveal-delay-1">What Attendees<br/><span class="highlight">Are Saying</span></h2>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">FutureX was a career-defining experience. In three days I closed two partnerships, met my co-founder, and got introduced to three investors who are now backing my startup.</p>
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2)"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=80" alt="Taiwo" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" /></div>
+          <div>
+            <div class="testimonial-name">Taiwo Jaiyesimi</div>
+            <div class="testimonial-role">Founder, PayStack clone · Lagos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Honestly the best conference on the continent. The curation of speakers is world-class and the workshops are genuinely hands-on. I learned more in two hours than in a year of reading.</p>
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c)"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80" alt="Amara" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" /></div>
+          <div>
+            <div class="testimonial-name">Amara Musa</div>
+            <div class="testimonial-role">CTO, Inflection Tech · Abuja</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">As an investor, FutureX is my go-to sourcing ground. The quality of founders I meet here is unrivalled. Closed my best deal at FutureX 2024. Already bought my Executive Pass for 2026.</p>
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#43e97b,#38f9d7)"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=100&auto=format&fit=crop&q=80" alt="Chioma" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" /></div>
+          <div>
+            <div class="testimonial-name">Chioma Kalu</div>
+            <div class="testimonial-role">Investment Director, Nairobi VC</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+  VIDEO
+==================================================== -->
+<section id="video">
+  <div class="container">
+    <div class="section-tag reveal" style="margin:0 auto 16px; display:table;">Video Showcase</div>
+    <h2 class="section-title reveal reveal-delay-1" style="text-align:center;">Experience the<br/><span class="highlight">FutureX Energy</span></h2>
+    <p class="section-sub reveal reveal-delay-2" style="text-align:center; margin: 0 auto 0;">Watch the official highlight reel from FutureX Global Summit 2025.</p>
+
+    <div class="video-container reveal reveal-delay-3">
+      <div class="video-placeholder" id="videoPlaceholder">
+        <div class="play-btn" onclick="loadVideo()"><i class="fa-solid fa-play"></i></div>
+        <div class="video-title">FutureX 2025 — Official Highlight Reel</div>
+      </div>
+      <div class="video-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+  FAQ
+==================================================== -->
+<section id="faq">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:64px;align-items:start;">
+      <div>
+        <div class="section-tag reveal">FAQ</div>
+        <h2 class="section-title reveal reveal-delay-1">Got<br/><span class="highlight">Questions?</span></h2>
+        <p class="section-sub reveal reveal-delay-2">Find answers to the most common questions below. Can't find what you need? Reach out to our team.</p>
+        <a href="#contact" class="btn btn-outline reveal reveal-delay-3" style="margin-top:32px;">Contact Us <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="faq-grid" style="grid-template-columns:1fr; margin-top:0; display:flex; flex-direction:column; gap:12px;">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">Where is FutureX 2026 being held? <span class="faq-icon"><i class="fa fa-plus"></i></span></button>
+          <div class="faq-answer">FutureX Global Summit 2026 will be held at the prestigious Eko Convention Centre, Eko Hotels & Suites, Victoria Island, Lagos, Nigeria — one of Africa's premier event venues.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">When do early bird tickets end? <span class="faq-icon"><i class="fa fa-plus"></i></span></button>
+          <div class="faq-answer">Early bird pricing ends on July 31, 2026. We strongly recommend booking early as FutureX 2025 sold out 6 weeks before the event. Prices increase as the event approaches.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">What is the refund policy? <span class="faq-icon"><i class="fa fa-plus"></i></span></button>
+          <div class="faq-answer">Full refunds are available up to 60 days before the event (August 14, 2026). 50% refunds are available 30–60 days before. Tickets are fully transferable at any time at no cost.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">Are accommodation options available? <span class="faq-icon"><i class="fa fa-plus"></i></span></button>
+          <div class="faq-answer">Yes! We have negotiated special rates at Eko Hotels (on-site), Federal Palace Hotel, and Radisson Blu for FutureX attendees. Book via the accommodation page using your ticket confirmation code for discounts.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">Is a visa required to attend? <span class="faq-icon"><i class="fa fa-plus"></i></span></button>
+          <div class="faq-answer">International visitors require a valid Nigerian visa or visa-on-arrival (available for citizens of 80+ countries). We provide official invitation letters to registered attendees to facilitate visa applications.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">What does each ticket include? <span class="faq-icon"><i class="fa fa-plus"></i></span></button>
+          <div class="faq-answer">All tickets include access to main stage sessions, the exhibition hall, networking events, and a digital swag kit. VIP adds workshops, lounge access, and the gala dinner. Executive adds speaker access and investor matchmaking.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+  CONTACT
+==================================================== -->
+<section id="contact">
+  <div class="container">
+    <div class="section-tag reveal">Contact Us</div>
+    <h2 class="section-title reveal reveal-delay-1">Get In <span class="highlight">Touch</span></h2>
+
+    <div class="contact-grid">
+      <div>
+        <p class="section-sub reveal" style="margin-bottom:40px;">Have questions or want to partner with us? Our team is here to help you make the most of FutureX 2026.</p>
+
+        <div class="contact-info-item reveal">
+          <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <div class="contact-info-label">Email</div>
+            <div class="contact-info-val">hello@futurexsummit.com</div>
+          </div>
+        </div>
+        <div class="contact-info-item reveal reveal-delay-1">
+          <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <div class="contact-info-label">Phone</div>
+            <div class="contact-info-val">+234 800 FUTUREX</div>
+          </div>
+        </div>
+        <div class="contact-info-item reveal reveal-delay-2">
+          <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <div class="contact-info-label">Venue</div>
+            <div class="contact-info-val">Eko Convention Centre, Victoria Island, Lagos, Nigeria</div>
+          </div>
+        </div>
+
+        <div class="map-embed reveal reveal-delay-3">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <span>Eko Convention Centre · Victoria Island, Lagos</span>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" onsubmit="handleForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" placeholder="John" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" placeholder="Doe" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="john@example.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Enquiry Type</label>
+          <select class="form-select">
+            <option value="">Select enquiry type</option>
+            <option>Ticket Enquiry</option>
+            <option>Sponsorship</option>
+            <option>Speaker Nomination</option>
+            <option>Media & Press</option>
+            <option>General</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell us how we can help you..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+          <i class="fa-solid fa-paper-plane"></i> Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+  FINAL CTA
+==================================================== -->
+<section id="cta">
+  <div class="orb orb-violet cta-orb-1"></div>
+  <div class="orb orb-blue cta-orb-2"></div>
+  <div class="hero-grid" style="opacity:.4;"></div>
+
+  <div class="container">
+    <div class="cta-inner">
+      <div class="section-tag reveal" style="margin:0 auto 24px;">Limited Seats Available</div>
+      <h2 class="cta-title reveal reveal-delay-1">
+        Don't Miss Your<br/>
+        <span class="highlight">Seat at the Future</span>
+      </h2>
+      <p class="cta-sub reveal reveal-delay-2">
+        Join 5,000+ innovators in Lagos this October. Tickets are going fast — be part of the movement shaping Africa's next chapter.
+      </p>
+      <div class="cta-buttons reveal reveal-delay-3">
+        <a href="#tickets" class="btn btn-primary" style="font-size:1.05rem; padding:18px 40px;">
+          <i class="fa-solid fa-ticket"></i> Register Now
+        </a>
+        <a href="#about" class="btn btn-outline" style="font-size:1.05rem; padding:18px 40px;">
+          Learn More <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+  FOOTER
+==================================================== -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <div class="logo-mark">FX</div>
+          FutureX <span>2026</span>
+        </a>
+        <p>Where Innovation Meets Opportunity. Africa's most transformative technology and business conference — October 14–16, 2026, Lagos Nigeria.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Event</h4>
+        <ul>
+          <li><a href="#about">About FutureX</a></li>
+          <li><a href="#speakers">Speakers</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Attend</h4>
+        <ul>
+          <li><a href="#tickets">Tickets</a></li>
+          <li><a href="#">Group Bookings</a></li>
+          <li><a href="#">Accommodation</a></li>
+          <li><a href="#">Visa Support</a></li>
+          <li><a href="#">Student Passes</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Stay Updated</h4>
+        <p style="font-size:.82rem; color:var(--muted); margin-bottom:14px;">Get speaker announcements and early bird alerts.</p>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="your@email.com" />
+          <button>Join</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 FutureX Global Summit. All rights reserved. &nbsp;·&nbsp; Designed by <a href="#" style="color:var(--cyan);font-weight:600;transition:opacity .2s;" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">SammieDigital</a></p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Code of Conduct</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ====================================================
+  JAVASCRIPT
+==================================================== -->
+<script>
+// ---- STAR FIELD ----
+(function() {
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 160; i++) {
+    const star = document.createElement('div');
+    star.classList.add('star');
+    star.style.cssText = `
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      --dur: ${2 + Math.random() * 4}s;
+      --del: ${Math.random() * 5}s;
+      opacity: ${Math.random() * 0.8 + 0.1};
+      width: ${Math.random() < 0.85 ? 1 : 2}px;
+      height: ${Math.random() < 0.85 ? 1 : 2}px;
+    `;
+    container.appendChild(star);
+  }
+})();
+
+// ---- STICKY NAV ----
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ---- HAMBURGER ----
+function toggleMenu() {
+  const h = document.getElementById('hamburger');
+  const m = document.getElementById('mobileNav');
+  h.classList.toggle('open');
+  m.classList.toggle('open');
+}
+
+// ---- COUNTDOWN TIMER ----
+function updateCountdown() {
+  const target = new Date('2026-10-14T09:00:00');
+  const now = new Date();
+  const diff = target - now;
+  if (diff <= 0) {
+    document.getElementById('cd-days').textContent = '000';
+    return;
+  }
+  const days  = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const mins  = Math.floor((diff / (1000 * 60)) % 60);
+  const secs  = Math.floor((diff / 1000) % 60);
+  document.getElementById('cd-days').textContent  = String(days).padStart(3, '0');
+  document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('cd-mins').textContent  = String(mins).padStart(2, '0');
+  document.getElementById('cd-secs').textContent  = String(secs).padStart(2, '0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ---- ANIMATED COUNTERS ----
+function animateCounter(el, target, duration) {
+  const start = performance.now();
+  const update = (time) => {
+    const progress = Math.min((time - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const val = Math.floor(eased * target);
+    el.textContent = val.toLocaleString();
+    if (progress < 1) requestAnimationFrame(update);
+    else el.textContent = target.toLocaleString();
+  };
+  requestAnimationFrame(update);
+}
+
+// ---- SCROLL REVEAL ----
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Trigger counters
+      if (entry.target.dataset.target) {
+        animateCounter(entry.target, parseInt(entry.target.dataset.target), 1600);
+      }
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, [data-target]').forEach(el => observer.observe(el));
+
+// ---- SCHEDULE TABS ----
+function switchTab(idx) {
+  const panels = document.querySelectorAll('.schedule-panel');
+  const btns = document.querySelectorAll('.tab-btn');
+  panels.forEach((p, i) => p.classList.toggle('active', i === idx));
+  btns.forEach((b, i) => b.classList.toggle('active', i === idx));
+  // Re-trigger reveal for newly shown items
+  panels[idx].querySelectorAll('.reveal').forEach(el => {
+    el.classList.remove('visible');
+    setTimeout(() => observer.observe(el), 10);
+  });
+}
+
+// ---- FAQ ACCORDION ----
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ---- VIDEO PLACEHOLDER ----
+function loadVideo() {
+  const container = document.querySelector('.video-container');
+  container.innerHTML = `
+    <iframe
+      width="100%" style="aspect-ratio:16/9;border:0;display:block;"
+      src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1"
+      allow="autoplay; fullscreen" allowfullscreen>
+    </iframe>`;
+}
+
+// ---- CONTACT FORM ----
+function handleForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type=submit]');
+  btn.innerHTML = '<i class="fa-solid fa-check"></i> Message Sent!';
+  btn.style.background = 'linear-gradient(135deg, #00e676, #00b0ff)';
+  setTimeout(() => {
+    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+    btn.style.background = '';
+    e.target.reset();
+  }, 3000);
+}
+</script>
+
+</body>
+</html>
